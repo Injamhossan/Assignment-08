@@ -1,0 +1,218 @@
+[
+  {
+    "image": "https://i.ibb.co.com/Q3fGzVQy/5ff153c41b114.png",
+    "title": "Nova Launcher",
+    "companyName": "TeslaCoil Apps",
+    "id": 101,
+    "description": "A powerful, customizable, and versatile home screen replacement. Nova brings advanced features to enhance your home screens.",
+    "size": 25,
+    "reviews": 1450000,
+    "ratingAvg": 4.5,
+    "downloads": 50000000,
+    "ratings": [
+      { "name": "1 star", "count": 65000 },
+      { "name": "2 star", "count": 35000 },
+      { "name": "3 star", "count": 120000 },
+      { "name": "4 star", "count": 280000 },
+      { "name": "5 star", "count": 950000 }
+    ]
+  },
+  {
+    "image": "https://i.ibb.co.com/B5b4hB5k/625f0e1639548.png",
+    "title": "Sync Pro for Reddit",
+    "companyName": "Relay for Reddit",
+    "id": 102,
+    "description": "Sync for Reddit is a full-featured app for browsing the popular site Reddit on the go.",
+    "size": 98,
+    "reviews": 95000,
+    "ratingAvg": 4.7,
+    "downloads": 1000000,
+    "ratings": [
+      { "name": "1 star", "count": 3000 },
+      { "name": "2 star", "count": 1000 },
+      { "name": "3 star", "count": 5000 },
+      { "name": "4 star", "count": 16000 },
+      { "name": "5 star", "count": 70000 }
+    ]
+  },
+  {
+    "image": "https://i.ibb.co.com/rWKS8YG/5dc41be731f20.png",
+    "title": "Solid Explorer",
+    "companyName": "NeatBytes",
+    "id": 103,
+    "description": "A powerful file manager with a clean, intuitive interface. Protect your files with strong encryption.",
+    "size": 35,
+    "reviews": 210000,
+    "ratingAvg": 4.4,
+    "downloads": 5000000,
+    "ratings": [
+      { "name": "1 star", "count": 10000 },
+      { "name": "2 star", "count": 5000 },
+      { "name": "3 star", "count": 25000 },
+      { "name": "4 star", "count": 40000 },
+      { "name": "5 star", "count": 130000 }
+    ]
+  },
+  {
+    "image": "https://i.ibb.co.com/7J381KLS/screen-0.png",
+    "title": "PixelLab",
+    "companyName": "App Holdings",
+    "id": 104,
+    "description": "Add stylish text, 3d text, shapes, stickers and drawing on top of your picture has never been easier.",
+    "size": 28,
+    "reviews": 850000,
+    "ratingAvg": 4.3,
+    "downloads": 50000000,
+    "ratings": [
+      { "name": "1 star", "count": 50000 },
+      { "name": "2 star", "count": 20000 },
+      { "name": "3 star", "count": 90000 },
+      { "name": "4 star", "count": 150000 },
+      { "name": "5 star", "count": 540000 }
+    ]
+  },
+  {
+    "image": "https://i.ibb.co.com/xKCZ2vpb/unnamed.png",
+    "title": "Canva: Design & Video",
+    "companyName": "Canva",
+    "id": 105,
+    "description": "Canva is your free photo editor, logo maker, and video editor in one graphic design app.",
+    "size": 45,
+    "reviews": 12500000,
+    "ratingAvg": 4.8,
+    "downloads": 100000000,
+    "ratings": [
+      { "name": "1 star", "count": 250000 },
+      { "name": "2 star", "count": 100000 },
+      { "name": "3 star", "count": 400000 },
+      { "name": "4 star", "count": 1500000 },
+      { "name": "5 star", "count": 10250000 }
+    ]
+  },
+  {
+    "image": "https://i.ibb.co.com/1SLTK3r/head-img-ygqc7.png",
+    "title": "InShot - Video Editor",
+    "companyName": "InShot Inc.",
+    "id": 106,
+    "description": "Powerful music video editor and photo editor with pro features—trim & cut video/movie, add music, text, stickers.",
+    "size": 150,
+    "reviews": 18000000,
+    "ratingAvg": 4.6,
+    "downloads": 500000000,
+    "ratings": [
+      { "name": "1 star", "count": 400000 },
+      { "name": "2 star", "count": 200000 },
+      { "name": "3 star", "count": 900000 },
+      { "name": "4 star", "count": 2500000 },
+      { "name": "5 star", "count": 14000000 }
+    ]
+  },
+  {
+    "image": "https://i.ibb.co.com/Ng7tJdcP/square-black-green-spotify-app-icon-png-701751694969849j7wtxvnrgo.png",
+    "title": "Spotify: Music and Podcasts",
+    "companyName": "Spotify AB",
+    "id": 107,
+    "description": "Listen to albums and podcasts, and discover your new favorite song, for free.",
+    "size": 110,
+    "reviews": 25000000,
+    "ratingAvg": 4.4,
+    "downloads": 1000000000,
+    "ratings": [
+      { "name": "1 star", "count": 1500000 },
+      { "name": "2 star", "count": 800000 },
+      { "name": "3 star", "count": 2200000 },
+      { "name": "4 star", "count": 4500000 },
+      { "name": "5 star", "count": 16000000 }
+    ]
+  },
+  {
+    "image": "https://i.ibb.co.com/s4kFKTN/images.png",
+    "title": "Google Keep - Notes and Lists",
+    "companyName": "Google LLC",
+    "id": 108,
+    "description": "Quickly capture what's on your mind and get a reminder later at the right place or time.",
+    "size": 22,
+    "reviews": 2300000,
+    "ratingAvg": 4.2,
+    "downloads": 1000000000,
+    "ratings": [
+      { "name": "1 star", "count": 180000 },
+      { "name": "2 star", "count": 90000 },
+      { "name": "3 star", "count": 300000 },
+      { "name": "4 star", "count": 450000 },
+      { "name": "5 star", "count": 1280000 }
+    ]
+  },
+  {
+    "image": "https://i.ibb.co.com/WWQLtX3m/Tick-Tick-logo.png",
+    "title": "TickTick: To-Do List & Planner",
+    "companyName": "Appest Inc.",
+    "id": 109,
+    "description": "Your daily life is simpler and more organized with TickTick, a to-do list, checklist, and task manager app.",
+    "size": 55,
+    "reviews": 175000,
+    "ratingAvg": 4.7,
+    "downloads": 10000000,
+    "ratings": [
+      { "name": "1 star", "count": 4000 },
+      { "name": "2 star", "count": 2000 },
+      { "name": "3 star", "count": 9000 },
+      { "name": "4 star", "count": 25000 },
+      { "name": "5 star", "count": 135000 }
+    ]
+  },
+  {
+    "image": "https://i.ibb.co.com/6RG0nSZ6/strava-logo-icon-147232.png",
+    "title": "Strava: Run, Ride, Hike",
+    "companyName": "Strava Inc.",
+    "id": 110,
+    "description": "Track your fitness activity with Strava. Record your run, map a cycling route & analyze your training.",
+    "size": 85,
+    "reviews": 980000,
+    "ratingAvg": 4.5,
+    "downloads": 50000000,
+    "ratings": [
+      { "name": "1 star", "count": 40000 },
+      { "name": "2 star", "count": 20000 },
+      { "name": "3 star", "count": 90000 },
+      { "name": "4 star", "count": 180000 },
+      { "name": "5 star", "count": 650000 }
+    ]
+  },
+  {
+    "image": "https://i.ibb.co.com/gZdCmXzZ/images-1.png",
+    "title": "Duolingo: Language Lessons",
+    "companyName": "Duolingo",
+    "id": 111,
+    "description": "Learn a new language with the world’s most-downloaded education app!",
+    "size": 70,
+    "reviews": 15000000,
+    "ratingAvg": 4.7,
+    "downloads": 500000000,
+    "ratings": [
+      { "name": "1 star", "count": 400000 },
+      { "name": "2 star", "count": 150000 },
+      { "name": "3 star", "count": 600000 },
+      { "name": "4 star", "count": 2000000 },
+      { "name": "5 star", "count": 11850000 }
+    ]
+  },
+  {
+    "image": "https://i.ibb.co.com/84gw3CcW/images-2.png",
+    "title": "Pinterest",
+    "companyName": "Pinterest",
+    "id": 112,
+    "description": "Looking for creative ideas? Whether you’re planning your next big travel adventure, searching for home design concepts.",
+    "size": 65,
+    "reviews": 11000000,
+    "ratingAvg": 4.6,
+    "downloads": 500000000,
+    "ratings": [
+      { "name": "1 star", "count": 300000 },
+      { "name": "2 star", "count": 150000 },
+      { "name": "3 star", "count": 650000 },
+      { "name": "4 star", "count": 1900000 },
+      { "name": "5 star", "count": 8000000 }
+    ]
+  }
+]
