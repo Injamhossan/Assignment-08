@@ -1,12 +1,16 @@
 import React from 'react';
+import Banner from '../../components/Banner/Banner';
+import DownloadSection from '../../components/DownloadSection/DownloadSection';
+import TrendingApps from '../../components/TrendingApps/TrendingApps';
 
 const Home = () => {
     return (
-
-        <div className="text-center p-10"><h1>Home Page</h1></div>
-
+        <div>
+            <Banner />
+            <DownloadSection />
+            <TrendingApps />
+        </div>
     );
 };
-
 
 export default Home;

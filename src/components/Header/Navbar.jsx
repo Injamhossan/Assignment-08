@@ -1,13 +1,46 @@
 import React from "react";
-import { Link } from "react-router"; 
+import { NavLink } from "react-router-dom"; 
 
 const Navbar = () => {
 
     const navLinks = (
         <>
-            <li className="bg-gradient-to-b from-[#632EE3] to-[#9F62F2] bg-clip-text text-transparent"><Link to='/'>Home</Link></li>
-            <li className="bg-gradient-to-b from-[#632EE3] to-[#9F62F2] bg-clip-text text-transparent"><Link to='/apps'>Apps</Link></li>
-            <li className="bg-gradient-to-b from-[#632EE3] to-[#9F62F2] bg-clip-text text-transparent"><Link to='/installation'>Installation</Link></li>
+            <li>
+                <NavLink 
+                    to='/' 
+                    className={({ isActive }) => 
+                        `bg-gradient-to-b from-[#632EE3] to-[#9F62F2] bg-clip-text text-transparent relative ${
+                            isActive ? 'after:content-[""] after:absolute after:bottom-0 after:left-0 after:w-full after:h-0.5 after:bg-[#632EE3]' : ''
+                        }`
+                    }
+                >
+                    Home
+                </NavLink>
+            </li>
+            <li>
+                <NavLink 
+                    to='/apps' 
+                    className={({ isActive }) => 
+                        `bg-gradient-to-b from-[#632EE3] to-[#9F62F2] bg-clip-text text-transparent relative ${
+                            isActive ? 'after:content-[""] after:absolute after:bottom-0 after:left-0 after:w-full after:h-0.5 after:bg-[#632EE3]' : ''
+                        }`
+                    }
+                >
+                    Apps
+                </NavLink>
+            </li>
+            <li>
+                <NavLink 
+                    to='/installation' 
+                    className={({ isActive }) => 
+                        `bg-gradient-to-b from-[#632EE3] to-[#9F62F2] bg-clip-text text-transparent relative ${
+                            isActive ? 'after:content-[""] after:absolute after:bottom-0 after:left-0 after:w-full after:h-0.5 after:bg-[#632EE3]' : ''
+                        }`
+                    }
+                >
+                    Installation
+                </NavLink>
+            </li>
         </>
     );
 
