@@ -198,10 +198,10 @@
     ]
   },
   {
-    "image": "https://i.ibb.co.com/84gw3CcW/images-2.png",
+    "id": 112,
+    "image": "https://i.ibb.co/84gw3CcW/images-2.png",
     "title": "Pinterest",
     "companyName": "Pinterest",
-    "id": 112,
     "description": "Looking for creative ideas? Whether you’re planning your next big travel adventure, searching for home design concepts.",
     "size": 65,
     "reviews": 11000000,
@@ -213,6 +213,150 @@
       { "name": "3 star", "count": 650000 },
       { "name": "4 star", "count": 1900000 },
       { "name": "5 star", "count": 8000000 }
+    ]
+  },
+  {
+    "id": 113,
+    "image": "https://i.ibb.co.com/1tRnNG95/unnamed.png",
+    "title": "WhatsApp Messenger",
+    "companyName": "Meta Platforms, Inc.",
+    "description": "A simple, secure, and reliable private messaging and calling app, available on phones all over the world.",
+    "size": 55,
+    "reviews": 150000000,
+    "ratingAvg": 4.2,
+    "downloads": 5000000000,
+    "ratings": [
+      { "name": "1 star", "count": 18000000 },
+      { "name": "2 star", "count": 7000000 },
+      { "name": "3 star", "count": 15000000 },
+      { "name": "4 star", "count": 25000000 },
+      { "name": "5 star", "count": 85000000 }
+    ]
+  },
+  {
+    "id": 114,
+    "image": "https://i.ibb.co.com/TBjzSLdj/telegram.png",
+    "title": "Telegram Messenger",
+    "companyName": "Telegram FZ-LLC",
+    "description": "A pure instant messaging app that is simple, fast, secure, and synced across all your devices.",
+    "size": 60,
+    "reviews": 22000000,
+    "ratingAvg": 4.3,
+    "downloads": 1000000000,
+    "ratings": [
+      { "name": "1 star", "count": 2000000 },
+      { "name": "2 star", "count": 900000 },
+      { "name": "3 star", "count": 2100000 },
+      { "name": "4 star", "count": 4000000 },
+      { "name": "5 star", "count": 13000000 }
+    ]
+  },
+  {
+    "id": 115,
+    "image": "https://i.ibb.co.com/S4MHjDHq/insta.jpg",
+    "title": "Instagram",
+    "companyName": "Meta Platforms, Inc.",
+    "description": "Bringing you closer to the people and things you love. Connect with friends, share what you're up to.",
+    "size": 80,
+    "reviews": 140000000,
+    "ratingAvg": 4.0,
+    "downloads": 1000000000,
+    "ratings": [
+      { "name": "1 star", "count": 20000000 },
+      { "name": "2 star", "count": 8000000 },
+      { "name": "3 star", "count": 12000000 },
+      { "name": "4 star", "count": 20000000 },
+      { "name": "5 star", "count": 80000000 }
+    ]
+  },
+  {
+    "id": 116,
+    "image": "https://i.ibb.co.com/bj6CYy27/facebook-new-logo-change-designboom-02.jpg",
+    "title": "Facebook",
+    "companyName": "Meta Platforms, Inc.",
+    "description": "Keeping up with friends is faster and easier than ever. Share updates and photos, engage with friends and Pages.",
+    "size": 70,
+    "reviews": 130000000,
+    "ratingAvg": 3.8,
+    "downloads": 5000000000,
+    "ratings": [
+      { "name": "1 star", "count": 25000000 },
+      { "name": "2 star", "count": 10000000 },
+      { "name": "3 star", "count": 15000000 },
+      { "name": "4 star", "count": 20000000 },
+      { "name": "5 star", "count": 60000000 }
+    ]
+  },
+  {
+    "id": 117,
+    "image": "https://i.ibb.co.com/BKyd3kj4/images.png",
+    "title": "X (Twitter)",
+    "companyName": "X Corp.",
+    "description": "Join the conversation! From breaking news and entertainment to sports and politics, get the full story with all the live commentary.",
+    "size": 95,
+    "reviews": 45000000,
+    "ratingAvg": 3.9,
+    "downloads": 500000000,
+    "ratings": [
+      { "name": "1 star", "count": 7000000 },
+      { "name": "2 star", "count": 3000000 },
+      { "name": "3 star", "count": 5000000 },
+      { "name": "4 star", "count": 10000000 },
+      { "name": "5 star", "count": 20000000 }
+    ]
+  },
+  {
+    "id": 118,
+    "image": "https://i.ibb.co.com/277HyBsG/unnamed.webp",
+    "title": "YouTube",
+    "companyName": "Google LLC",
+    "description": "Watch your favorite videos, channels, and playlists. Explore a world of music, news, gaming, and trending content.",
+    "size": 120,
+    "reviews": 160000000,
+    "ratingAvg": 4.1,
+    "downloads": 5000000000,
+    "ratings": [
+      { "name": "1 star", "count": 20000000 },
+      { "name": "2 star", "count": 10000000 },
+      { "name": "3 star", "count": 20000000 },
+      { "name": "4 star", "count": 40000000 },
+      { "name": "5 star", "count": 70000000 }
+    ]
+  },
+  {
+    "id": 119,
+    "image": "https://i.ibb.co.com/qYBVDm0m/sna.webp",
+    "title": "Snapchat",
+    "companyName": "Snap Inc",
+    "description": "Share the moment! Snapchat is a fast and fun way to share moments with your friends and family.",
+    "size": 115,
+    "reviews": 30000000,
+    "ratingAvg": 3.7,
+    "downloads": 1000000000,
+    "ratings": [
+      { "name": "1 star", "count": 6000000 },
+      { "name": "2 star", "count": 3000000 },
+      { "name": "3 star", "count": 4000000 },
+      { "name": "4 star", "count": 5000000 },
+      { "name": "5 star", "count": 12000000 }
+    ]
+  },
+  {
+    "id": 120,
+    "image": "https://i.ibb.co.com/R4GBzyZB/Tiktok-logo.png",
+    "title": "TikTok",
+    "companyName": "TikTok Pte. Ltd.",
+    "description": "TikTok is the destination for short-form mobile videos. Our mission is to capture and present the world's creativity.",
+    "size": 150,
+    "reviews": 80000000,
+    "ratingAvg": 4.4,
+    "downloads": 1000000000,
+    "ratings": [
+      { "name": "1 star", "count": 8000000 },
+      { "name": "2 star", "count": 4000000 },
+      { "name": "3 star", "count": 8000000 },
+      { "name": "4 star", "count": 15000000 },
+      { "name": "5 star", "count": 45000000 }
     ]
   }
 ]

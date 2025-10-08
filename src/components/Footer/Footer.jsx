@@ -1,4 +1,3 @@
-import { Linkedin } from "lucide";
 import { FacebookIcon, LinkedinIcon, Twitter } from "lucide-react";
 import React from "react";
 

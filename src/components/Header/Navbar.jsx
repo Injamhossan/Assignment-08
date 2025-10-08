@@ -12,7 +12,7 @@ const Navbar = () => {
     );
 
     return (
-        <div className="bg-white shadow-sm">
+        <div className="bg-white shadow-sm py-2">
             <div className="navbar max-w-[1750px] mx-auto">
                 <div className="navbar-start">
                     <div className="dropdown">
@@ -51,8 +51,7 @@ const Navbar = () => {
                 </div>
                 <div className="navbar-end">
                     <a className="btn text-white rounded-[4px] bg-gradient-to-r from-[#632EE3] to-[#9F62F2] p-4 border-0">
-                        <i className="fa-brands fa-github text-[20px]"></i> {/* 'class' এর বদলে 'className' ব্যবহার করুন */}
-                        Contribute
+                        <i className="fa-brands fa-github text-[20px]"></i>Contribute
                     </a>
                 </div>
             </div>
