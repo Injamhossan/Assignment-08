@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import trendingAppsData from '../../../public/appData.json';
+import { useAppContext } from '../../hooks/useAppContext';
 
 const formatNumber = (num) => {
     if (num >= 1000000000) return (num / 1000000000).toFixed(1).replace(/\.0$/, '') + 'B';
@@ -15,7 +16,7 @@ const StarIcon = ({ className = "h-4 w-4 text-orange-400" }) => (
     </svg>
 );
 
-const DownloadIcon = ({ className = "h-4 w-4 text-green-500" }) => (
+const DownloadIcon = ({ className = "h-4 w-4 text-black" }) => (
     <svg xmlns="http://www.w3.org/2000/svg" className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
         <path strokeLinecap="round" strokeLinejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
     </svg>
@@ -29,12 +30,25 @@ const SearchIcon = () => (
 
 const Apps = () => {
     const [searchTerm, setSearchTerm] = useState('');
+    const { installApp, uninstallApp, isInstalled, isLoading } = useAppContext();
     
     // Filter apps based on search term
     const filteredApps = trendingAppsData.filter(app => 
         app.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
         app.companyName.toLowerCase().includes(searchTerm.toLowerCase())
     );
+
+    const handleInstall = async (e, app) => {
+        e.preventDefault();
+        e.stopPropagation();
+        await installApp(app);
+    };
+
+    const handleUninstall = async (e, app) => {
+        e.preventDefault();
+        e.stopPropagation();
+        await uninstallApp(app.id);
+    };
 
     return (
         <div className="bg-gray-50 min-h-screen py-8">
@@ -65,39 +79,83 @@ const Apps = () => {
                 {/* Apps Grid */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
                     {filteredApps.map((app) => (
-                        <Link 
+                        <div 
                             key={app.id} 
-                            to={`/apps/${app.id}`}
-                            className="bg-white rounded-xl shadow-md hover:shadow-lg transition-shadow duration-300 overflow-hidden group"
+                            className="bg-white rounded-xl shadow-md hover:shadow-lg transition-shadow duration-300 overflow-hidden group relative w-full max-w-[435px] h-[348px] mx-auto"
                         >
-                            <div className="p-4">
-                                {/* App Icon */}
-                                <div className="w-full h-24 bg-gray-200 rounded-lg mb-3 flex items-center justify-center">
-                                    <img 
-                                        src={app.image} 
-                                        alt={`${app.title} logo`}
-                                        className="h-16 w-16 rounded-lg object-cover"
-                                    />
-                                </div>
-                                
-                                {/* App Title */}
-                                <h3 className="text-sm font-bold text-gray-900 mb-3 line-clamp-2 group-hover:text-blue-600 transition-colors">
-                                    {app.title}
-                                </h3>
-                                
-                                {/* Download Count and Rating */}
-                                <div className="flex items-center justify-between text-xs">
-                                    <div className="flex items-center space-x-1 text-green-500">
-                                        <DownloadIcon className="h-3 w-3" />
-                                        <span className="font-medium">{formatNumber(app.downloads)}</span>
+                            <Link to={`/apps/${app.id}`} className="block h-full">
+                                <div className="p-6 h-full flex flex-col">
+                                    {/* App Icon */}
+                                    <div className="w-full h-56 bg-gray-200 rounded-lg mb-2 flex items-center justify-center flex-shrink-0">
+                                        <img 
+                                            src={app.image} 
+                                            alt={`${app.title} logo`}
+                                            className="h-40 w-40 rounded-lg object-cover"
+                                        />
                                     </div>
-                                    <div className="flex items-center space-x-1 text-orange-400">
-                                        <StarIcon className="h-3 w-3" />
-                                        <span className="font-medium">{app.ratingAvg}</span>
+                                    
+                                    {/* App Title */}
+                                    <h3 className="text-lg font-bold text-gray-900 mb-4 line-clamp-2 group-hover:text-blue-600 transition-colors flex-shrink-0">
+                                        {app.title}
+                                    </h3>
+                                    
+                                    {/* Download Count and Rating */}
+                                    <div className="flex items-center justify-between text-sm mt-auto">
+                                        <div className="flex items-center space-x-2 text-black">
+                                            <DownloadIcon className="h-4 w-4" />
+                                            <span className="font-medium">{formatNumber(app.downloads)}</span>
+                                        </div>
+                                        <div className="flex items-center space-x-2 text-orange-400">
+                                            <StarIcon className="h-4 w-4" />
+                                            <span className="font-medium">{app.ratingAvg || 'N/A'}</span>
+                                        </div>
                                     </div>
                                 </div>
+                            </Link>
+                            
+                            {/* Install/Uninstall Button */}
+                            <div className="absolute bottom-4 right-4">
+                                {isInstalled(app.id) ? (
+                                    <button
+                                        onClick={(e) => handleUninstall(e, app)}
+                                        disabled={isLoading(app.id)}
+                                        className={`px-4 py-2 rounded-lg text-sm font-medium transition-all duration-300 ${
+                                            isLoading(app.id)
+                                                ? 'bg-red-100 text-red-700 cursor-not-allowed'
+                                                : 'bg-red-500 text-white hover:bg-red-600'
+                                        }`}
+                                    >
+                                        {isLoading(app.id) ? (
+                                            <div className="flex items-center gap-2">
+                                                <div className="w-4 h-4 border border-red-700 border-t-transparent rounded-full animate-spin"></div>
+                                                Uninstalling...
+                                            </div>
+                                        ) : (
+                                            'Uninstall'
+                                        )}
+                                    </button>
+                                ) : (
+                                    <button
+                                        onClick={(e) => handleInstall(e, app)}
+                                        disabled={isLoading(app.id)}
+                                        className={`px-4 py-2 rounded-lg text-sm font-medium transition-all duration-300 ${
+                                            isLoading(app.id)
+                                                ? 'bg-blue-100 text-blue-700 cursor-not-allowed'
+                                                : 'bg-green-500 text-white hover:bg-green-600'
+                                        }`}
+                                    >
+                                        {isLoading(app.id) ? (
+                                            <div className="flex items-center gap-2">
+                                                <div className="w-4 h-4 border border-blue-700 border-t-transparent rounded-full animate-spin"></div>
+                                                Installing...
+                                            </div>
+                                        ) : (
+                                            'Install'
+                                        )}
+                                    </button>
+                                )}
                             </div>
-                        </Link>
+                        </div>
                     ))}
                 </div>
 

@@ -2,6 +2,7 @@ import React from 'react';
 import { useParams, Link } from 'react-router-dom';
 import trendingAppsData from '../../../public/appData.json';
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer } from 'recharts';
+import { useAppContext } from '../../hooks/useAppContext';
 
 const formatNumber = (num) => {
     if (num >= 1000000000) return (num / 1000000000).toFixed(1).replace(/\.0$/, '') + 'B';
@@ -17,14 +18,36 @@ const StarIcon = ({ className = "h-5 w-5 text-orange-400" }) => (
 );
 
 const DownloadIcon = () => (
-     <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+     <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 text-black" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
         <path strokeLinecap="round" strokeLinejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
     </svg>
 );
 
+// Custom Tooltip Component
+const CustomTooltip = ({ active, payload, label }) => {
+    if (active && payload && payload.length) {
+        return (
+            <div className="bg-white border border-gray-300 rounded-lg p-3 shadow-lg">
+                <p className="text-black font-medium">{label}</p>
+                <p className="text-orange-500 text-sm">count : {formatNumber(payload[0].value)}</p>
+            </div>
+        );
+    }
+    return null;
+};
+
 const AppDetailsPage = () => {
     const { appId } = useParams();
+    const { installApp, uninstallApp, isInstalled, isLoading } = useAppContext();
     const app = trendingAppsData.find(app => app.id.toString() === appId);
+
+    const handleInstall = async () => {
+        await installApp(app);
+    };
+
+    const handleUninstall = async () => {
+        await uninstallApp(app.id);
+    };
 
     if (!app) {
         return (
@@ -69,28 +92,64 @@ const AppDetailsPage = () => {
                             <h1 className="text-3xl font-extrabold text-gray-900">{app.title}</h1>
                             <p className="text-md font-semibold text-blue-600 hover:underline cursor-pointer">{app.companyName}</p>
                             <div className="mt-4">
-                                <button className="w-full md:w-auto bg-green-500 text-white font-bold py-3 px-10 rounded-lg hover:bg-green-600 transition-colors shadow-sm">
-                                    Install
-                                </button>
+                                {isInstalled(app.id) ? (
+                                    <button 
+                                        onClick={handleUninstall}
+                                        disabled={isLoading(app.id)}
+                                        className={`w-full md:w-auto font-bold py-3 px-10 rounded-lg transition-colors shadow-sm ${
+                                            isLoading(app.id)
+                                                ? 'bg-red-100 text-red-700 cursor-not-allowed'
+                                                : 'bg-red-500 text-white hover:bg-red-600'
+                                        }`}
+                                    >
+                                        {isLoading(app.id) ? (
+                                            <div className="flex items-center justify-center gap-2">
+                                                <div className="w-4 h-4 border-2 border-red-700 border-t-transparent rounded-full animate-spin"></div>
+                                                Uninstalling...
+                                            </div>
+                                        ) : (
+                                            'Uninstall'
+                                        )}
+                                    </button>
+                                ) : (
+                                    <button 
+                                        onClick={handleInstall}
+                                        disabled={isLoading(app.id)}
+                                        className={`w-full md:w-auto font-bold py-3 px-10 rounded-lg transition-colors shadow-sm ${
+                                            isLoading(app.id)
+                                                ? 'bg-blue-100 text-blue-700 cursor-not-allowed'
+                                                : 'bg-green-500 text-white hover:bg-green-600'
+                                        }`}
+                                    >
+                                        {isLoading(app.id) ? (
+                                            <div className="flex items-center justify-center gap-2">
+                                                <div className="w-4 h-4 border-2 border-blue-700 border-t-transparent rounded-full animate-spin"></div>
+                                                Installing...
+                                            </div>
+                                        ) : (
+                                            'Install'
+                                        )}
+                                    </button>
+                                )}
                             </div>
                         </div>
                     </div>
                      <div className="px-6 py-4 flex justify-around border-y border-gray-200 text-center">
                         <div>
                             <div className="flex items-center justify-center gap-1">
-                                <span className="text-lg font-bold">{app.ratingAvg}</span> <StarIcon className="h-4 w-4 text-gray-600"/>
+                                <span className="text-lg font-bold text-black">{app.ratingAvg}</span> <StarIcon className="h-4 w-4 text-orange-400"/>
                             </div>
-                            <p className="text-xs text-gray-500">{formatNumber(app.reviews)} reviews</p>
+                            <p className="text-xs text-black">{formatNumber(app.reviews)} reviews</p>
                         </div>
                          <div className="border-l border-gray-200"></div>
                         <div>
-                            <DownloadIcon />
-                            <p className="text-xs text-gray-500">{formatNumber(app.downloads)}+</p>
+                            <DownloadIcon/>
+                            <p className="text-xs text-black">{formatNumber(app.downloads)}+</p>
                         </div>
                          <div className="border-l border-gray-200"></div>
                         <div>
-                            <span className="text-lg font-bold">{app.size} MB</span>
-                            <p className="text-xs text-gray-500">Size</p>
+                            <span className="text-lg font-bold text-black">{app.size} MB</span>
+                            <p className="text-xs text-black">Size</p>
                         </div>
                     </div>
                     {/* Description Section */}
@@ -109,7 +168,7 @@ const AppDetailsPage = () => {
                                 <div className="flex justify-center mt-1">
                                      {[...Array(5)].map((_, i) => <StarIcon key={i} className={`h-4 w-4 ${i < Math.round(app.ratingAvg) ? 'text-orange-400' : 'text-gray-300'}`} />)}
                                 </div>
-                                <p className="text-sm text-gray-500 mt-2">{formatNumber(app.reviews)}</p>
+                                <p className="text-sm text-orange-400 mt-2">{formatNumber(app.reviews)}</p>
                             </div>
                             
                             <div className="w-full h-[150px]">
@@ -127,7 +186,7 @@ const AppDetailsPage = () => {
                                             tickLine={false}
                                             tick={{ fontSize: 13, fill: '#6b7280' }}
                                         />
-                                        <Tooltip cursor={{ fill: '#f3f4f6' }} formatter={(value) => formatNumber(value)}/>
+                                        <Tooltip content={<CustomTooltip />} cursor={{ fill: '#f3f4f6' }} />
                                         <Bar dataKey="count" fill="#FF9800" radius={[0, 5, 5, 0]} barSize={12} />
                                     </BarChart>
                                 </ResponsiveContainer>
