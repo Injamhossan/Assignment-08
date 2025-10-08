@@ -26,7 +26,7 @@ const Banner = () => {
             className="flex items-center text-[#001931] border border-[#d2d2d2] rounded-[8px] px-[24px] py-[12px] shadow-2xl hover:shadow-3xl transition"
           >
             <img
-              src="/src/assets/google-play.png"
+              src="/google-play.png"
               alt="Google Play"
               className="mr-[5px] w-[24px] h-[24px]"
             />
@@ -40,7 +40,7 @@ const Banner = () => {
             className="flex items-center text-[#001931] border border-[#d2d2d2] rounded-[8px] px-[24px] py-[12px] shadow-2xl hover:shadow-3xl transition"
           >
             <img
-              src="/src/assets/app-store.png"
+              src="/app-store.png"
               alt="App Store"
               className="mr-[5px] w-[24px] h-[24px]"
             />
@@ -50,7 +50,7 @@ const Banner = () => {
       </div>
 
       <div className="mt-[40px]">
-        <img src="/src/assets/hero.png" alt="Hero" className="mx-auto" />
+        <img src="/hero.png" alt="Hero" className="mx-auto" />
       </div>
     </div>
   );

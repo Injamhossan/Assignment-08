@@ -73,7 +73,7 @@ const Navbar = () => {
                         </ul>
                     </div>
                     <div className="flex items-center gap-2">
-                        <img className="h-[40px]" src="/src/assets/logo.png" alt="logo" />
+                        <img className="h-[40px]" src="/logo.png" alt="logo" />
                         <a className="text-[20px] font-bold bg-gradient-to-r from-[#632EE3] to-[#9F62F2] bg-clip-text text-transparent">HERO.IO</a>
                     </div>
                 </div>
