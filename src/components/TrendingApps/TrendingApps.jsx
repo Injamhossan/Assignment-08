@@ -2,7 +2,6 @@ import React from "react";
 import { Link } from "react-router-dom";
 import trendingAppsData from "../../../public/appData.json";
 
-// Helper functions and Icons
 const formatNumber = (num) => {
   if (num >= 1000000000)
     return (num / 1000000000).toFixed(1).replace(/\.0$/, "") + "B";

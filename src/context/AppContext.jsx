@@ -1,9 +1,30 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { AppContext } from './AppContext.js';
 
 export const AppProvider = ({ children }) => {
     const [installedApps, setInstalledApps] = useState([]);
     const [loadingApps, setLoadingApps] = useState(new Set());
+    const [isInitialized, setIsInitialized] = useState(false);
+
+    // Load installed apps from localStorage on component mount
+    useEffect(() => {
+        const savedApps = localStorage.getItem('installedApps');
+        if (savedApps) {
+            try {
+                setInstalledApps(JSON.parse(savedApps));
+            } catch (error) {
+                console.error('Error loading installed apps from localStorage:', error);
+            }
+        }
+        setIsInitialized(true);
+    }, []);
+
+    // Save to localStorage whenever installedApps changes (but not on initial load)
+    useEffect(() => {
+        if (isInitialized) {
+            localStorage.setItem('installedApps', JSON.stringify(installedApps));
+        }
+    }, [installedApps, isInitialized]);
 
     const installApp = async (app) => {
         setLoadingApps(prev => new Set(prev).add(app.id));

@@ -109,9 +109,19 @@ const Apps = () => {
 
                 {/* No results message */}
                 {filteredApps.length === 0 && (
-                    <div className="text-center py-12">
-                        <p className="text-gray-500 text-lg">No apps found matching your search.</p>
-                    </div>
+                   <div className="text-center py-12">
+                   <div className="flex items-center justify-center mx-auto mb-4">
+                       <img src="/App-Error.png" alt="App Not Found" className="mb-4" />
+                   </div>
+                   <h1 className="text-4xl font-bold text-[#001931] mb-4">App Not Found</h1>
+                   <p className="text-gray-600 mb-6">No apps found matching your search.</p>
+                   <button 
+                       onClick={() => setSearchTerm('')}
+                       className="bg-blue-500 text-white px-6 py-3 rounded-lg font-medium hover:bg-blue-600 transition-colors"
+                   >
+                       Clear Search
+                   </button>
+               </div>
                 )}
             </div>
         </div>

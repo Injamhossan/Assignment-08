@@ -50,13 +50,11 @@ const Installation = () => {
     return (
         <div className="bg-gray-50 min-h-screen py-8">
             <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-                {/* Header */}
                 <div className="text-center mb-12">
                     <h1 className="text-4xl font-bold text-[#001931] mb-4">Your Installed Apps</h1>
                     <p className="text-xl text-gray-600">Explore All Trending Apps on the Market developed by us.</p>
                 </div>
 
-                {/* Controls */}
                 <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-8 gap-4">
                     <div>
                         <h2 className="text-2xl font-bold text-gray-900">
@@ -80,11 +78,9 @@ const Installation = () => {
                     </div>
                 </div>
 
-                {/* Apps List */}
                 <div className="space-y-4">
                     {sortedApps.map((app) => (
                         <div key={app.id} className="bg-white rounded-xl shadow-md p-6 flex items-center gap-6">
-                            {/* App Icon */}
                             <div className="w-16 h-16 bg-gray-200 rounded-lg flex items-center justify-center flex-shrink-0">
                                 <img 
                                     src={app.image} 
@@ -93,11 +89,9 @@ const Installation = () => {
                                 />
                             </div>
                             
-                            {/* App Details */}
                             <div className="flex-1 min-w-0">
                                 <h3 className="text-lg font-bold text-gray-900 mb-2">{app.title}</h3>
                                 
-                                {/* App Stats */}
                                 <div className="flex items-center gap-6 text-sm text-gray-600">
                                     <div className="flex items-center gap-1">
                                         <DownloadIcon className="h-4 w-4 text-green-500" />
@@ -113,7 +107,6 @@ const Installation = () => {
                                 </div>
                             </div>
                             
-                            {/* Uninstall Button */}
                             <button
                                 onClick={() => handleUninstall(app)}
                                 disabled={isLoading(app.id)}
@@ -132,7 +125,6 @@ const Installation = () => {
                     ))}
                 </div>
 
-                {/* Empty State */}
                 {installedApps.length === 0 && (
                     <div className="text-center py-12">
                         <div className="w-24 h-24 bg-gray-200 rounded-full flex items-center justify-center mx-auto mb-4">
