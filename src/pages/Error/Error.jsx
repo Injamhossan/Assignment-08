@@ -1,9 +1,13 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import Navbar from '../../components/Header/Navbar';
 import Footer from '../../components/Footer/Footer';
 
 const Error = () => {
+    useEffect(() => {
+        document.title = 'APEX APPS - Page Not Found';
+    }, []);
+
     return (
         <div>
             <Navbar />

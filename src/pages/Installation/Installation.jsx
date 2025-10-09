@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useAppContext } from '../../hooks/useAppContext';
 
 const formatNumber = (num) => {
@@ -29,6 +29,10 @@ const ChevronDownIcon = () => (
 const Installation = () => {
     const { installedApps, uninstallApp, isLoading } = useAppContext();
     const [sortBy, setSortBy] = useState('size');
+
+    useEffect(() => {
+        document.title = 'APEX APPS - Installation';
+    }, []);
 
     const handleUninstall = async (app) => {
         await uninstallApp(app.id);

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import trendingAppsData from '../../../public/appData.json';
 
@@ -29,6 +29,10 @@ const SearchIcon = () => (
 
 const Apps = () => {
     const [searchTerm, setSearchTerm] = useState('');
+    
+    useEffect(() => {
+        document.title = 'APEX APPS - Apps';
+    }, []);
     
     // Filter apps based on search term
     const filteredApps = trendingAppsData.filter(app => 
