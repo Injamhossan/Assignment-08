@@ -99,15 +99,15 @@ const Apps = () => {
                                         {app.title}
                                     </h3>
                                     
-                                    {/* Download Count and Rating */}
                                     <div className="flex items-center justify-between text-sm mt-auto">
                                         <div className="flex items-center space-x-2 text-black">
                                             <DownloadIcon className="h-4 w-4" />
                                             <span className="font-medium">{formatNumber(app.downloads)}</span>
                                         </div>
-                                        <div className="flex items-center space-x-2 text-orange-400">
+                                        <div className="flex items-center space-x-2 text-orange-400 bg-[#FFF0E1]rounded-8px">
                                             <StarIcon className="h-4 w-4" />
                                             <span className="font-medium">{app.ratingAvg || 'N/A'}</span>
+                                            
                                         </div>
                                     </div>
                                 </div>

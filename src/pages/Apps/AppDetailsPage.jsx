@@ -1,15 +1,6 @@
 import React from "react";
 import { useParams, Link } from "react-router-dom";
 import trendingAppsData from "../../../public/appData.json";
-import {
-  BarChart,
-  Bar,
-  XAxis,
-  YAxis,
-  Tooltip,
-  ResponsiveContainer,
-} from "recharts";
-import { useAppContext } from "../../hooks/useAppContext";
 
 const formatNumber = (num) => {
   if (num >= 1000000000)
@@ -48,33 +39,10 @@ const DownloadIcon = () => (
   </svg>
 );
 
-// Custom Tooltip Component
-const CustomTooltip = ({ active, payload, label }) => {
-  if (active && payload && payload.length) {
-    return (
-      <div className="bg-white border border-gray-300 rounded-lg p-3 shadow-lg">
-        <p className="text-black font-medium">{label}</p>
-        <p className="text-orange-500 text-sm">
-          count : {formatNumber(payload[0].value)}
-        </p>
-      </div>
-    );
-  }
-  return null;
-};
 
 const AppDetailsPage = () => {
   const { appId } = useParams();
-  const { installApp, uninstallApp, isInstalled, isLoading } = useAppContext();
   const app = trendingAppsData.find((app) => app.id.toString() === appId);
-
-  const handleInstall = async () => {
-    await installApp(app);
-  };
-
-  const handleUninstall = async () => {
-    await uninstallApp(app.id);
-  };
 
   if (!app) {
     return (
@@ -99,12 +67,6 @@ const AppDetailsPage = () => {
     );
   }
 
-  const chartData = [...app.ratings]
-    .map((item) => ({
-      name: `${item.name.charAt(0)} ★`,
-      count: item.count,
-    }))
-    .reverse();
 
   return (
     <div className="bg-gray-100 min-h-screen py-8">
@@ -133,153 +95,46 @@ const AppDetailsPage = () => {
         </div>
 
         <div className="bg-white rounded-2xl shadow-lg overflow-hidden">
-          <div className="p-6 md:flex">
-            <img
-              className="h-28 w-28 rounded-2xl object-cover shadow-md mx-auto md:mx-0"
-              src={app.image}
-              alt={`${app.title} logo`}
-            />
-            <div className="mt-4 text-center md:mt-0 md:ml-6 md:text-left">
-              <h1 className="text-3xl font-extrabold text-gray-900">
-                {app.title}
-              </h1>
-              <p className="text-md font-semibold text-blue-600 hover:underline cursor-pointer">
-                {app.companyName}
-              </p>
-              <div className="mt-4">
-                {isInstalled(app.id) ? (
-                  <button
-                    onClick={handleUninstall}
-                    disabled={isLoading(app.id)}
-                    className={`w-full md:w-auto font-bold py-3 px-10 rounded-lg transition-colors shadow-sm ${
-                      isLoading(app.id)
-                        ? "bg-red-100 text-red-700 cursor-not-allowed"
-                        : "bg-red-500 text-white hover:bg-red-600"
-                    }`}
-                  >
-                    {isLoading(app.id) ? (
-                      <div className="flex items-center justify-center gap-2">
-                        <div className="w-4 h-4 border-2 border-red-700 border-t-transparent rounded-full animate-spin"></div>
-                        Uninstalling...
-                      </div>
-                    ) : (
-                      "Uninstall"
-                    )}
-                  </button>
-                ) : (
-                  <button
-                    onClick={handleInstall}
-                    disabled={isLoading(app.id)}
-                    className={`w-full md:w-auto font-bold py-3 px-10 rounded-lg transition-colors shadow-sm ${
-                      isLoading(app.id)
-                        ? "bg-blue-100 text-blue-700 cursor-not-allowed"
-                        : "bg-green-500 text-white hover:bg-green-600"
-                    }`}
-                  >
-                    {isLoading(app.id) ? (
-                      <div className="flex items-center justify-center gap-2">
-                        <div className="w-4 h-4 border-2 border-blue-700 border-t-transparent rounded-full animate-spin"></div>
-                        Installing...
-                      </div>
-                    ) : (
-                      "Install"
-                    )}
-                  </button>
-                )}
-              </div>
+          <div className="p-8 text-center">
+            {/* App Image */}
+            <div className="mb-6">
+              <img
+                className="h-32 w-32 rounded-2xl object-cover shadow-lg mx-auto"
+                src={app.image}
+                alt={`${app.title} logo`}
+              />
             </div>
-          </div>
-          <div className="px-6 py-4 flex justify-around border-y border-gray-200 text-center">
-            <div>
-              <div className="flex items-center justify-center gap-1">
-                <span className="text-lg font-bold text-black">
-                  {app.ratingAvg}
-                </span>{" "}
-                <StarIcon className="h-4 w-4 text-orange-400" />
-              </div>
-              <p className="text-xs text-black">
-                {formatNumber(app.reviews)} reviews
-              </p>
-            </div>
-            <div className="border-l border-gray-200"></div>
-            <div className="flex items-center justify-center gap-2">
-              <DownloadIcon />
-              <p className="text-xs text-black">
-                {formatNumber(app.downloads)}+
-              </p>
-            </div>
-
-            <div className="border-l border-gray-200"></div>
-            <div>
-              <span className="text-lg font-bold text-black">
-                {app.size} MB
-              </span>
-              <p className="text-xs text-black">Size</p>
-            </div>
-          </div>
-          {/* Description Section */}
-          <div className="p-6">
-            <h2 className="text-xl font-bold text-gray-800 mb-3">
-              About this app
-            </h2>
-            <p className="text-gray-700 whitespace-pre-line leading-relaxed">
-              {app.description}
+            
+            {/* App Title */}
+            <h1 className="text-4xl font-extrabold text-gray-900 mb-4">
+              {app.title}
+            </h1>
+            
+            {/* Company Name */}
+            <p className="text-lg font-semibold text-blue-600 mb-8">
+              {app.companyName}
             </p>
-          </div>
-
-          <div className="p-6 border-t border-gray-200">
-            <h2 className="text-xl font-bold text-gray-800 mb-4">
-              Ratings and reviews
-            </h2>
-            <div className="flex items-center gap-6">
-              <div className="flex-shrink-0 text-center">
-                <p className="text-5xl font-bold text-gray-800">
-                  {app.ratingAvg}
-                </p>
-                <div className="flex justify-center mt-1">
-                  {[...Array(5)].map((_, i) => (
-                    <StarIcon
-                      key={i}
-                      className={`h-4 w-4 ${
-                        i < Math.round(app.ratingAvg)
-                          ? "text-orange-400"
-                          : "text-gray-300"
-                      }`}
-                    />
-                  ))}
+            
+            {/* App Stats */}
+            <div className="flex justify-center gap-12">
+              <div className="text-center">
+                <div className="flex items-center justify-center gap-2 mb-2">
+                  <DownloadIcon />
+                  <span className="text-2xl font-bold text-gray-900">
+                    {formatNumber(app.downloads)}
+                  </span>
                 </div>
-                <p className="text-sm text-orange-400 mt-2">
-                  {formatNumber(app.reviews)}
-                </p>
+                <p className="text-sm text-gray-600">Downloads</p>
               </div>
-
-              <div className="w-full h-[150px]">
-                <ResponsiveContainer width="100%" height="100%">
-                  <BarChart
-                    data={chartData}
-                    layout="vertical"
-                    margin={{ top: 5, right: 20, left: 0, bottom: 5 }}
-                  >
-                    <XAxis type="number" hide />
-                    <YAxis
-                      type="category"
-                      dataKey="name"
-                      axisLine={false}
-                      tickLine={false}
-                      tick={{ fontSize: 13, fill: "#6b7280" }}
-                    />
-                    <Tooltip
-                      content={<CustomTooltip />}
-                      cursor={{ fill: "#f3f4f6" }}
-                    />
-                    <Bar
-                      dataKey="count"
-                      fill="#FF9800"
-                      radius={[0, 5, 5, 0]}
-                      barSize={12}
-                    />
-                  </BarChart>
-                </ResponsiveContainer>
+              
+              <div className="text-center">
+                <div className="flex items-center justify-center gap-2 mb-2">
+                  <StarIcon className="h-6 w-6 text-orange-400" />
+                  <span className="text-2xl font-bold text-gray-900">
+                    {app.ratingAvg}
+                  </span>
+                </div>
+                <p className="text-sm text-gray-600">Average Rating</p>
               </div>
             </div>
           </div>

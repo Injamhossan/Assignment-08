@@ -7,7 +7,7 @@ const Footer = () => {
       <div className="max-w-[1730px] mx-auto justify-between flex border-b-1 border-gray-600 pt-9 pb-3">
         <div className="flex items-center gap-2">
           <img className="h-[40px]" src="/logo.png" alt="" />
-          <h1 className="text-[20px] font-bold">HERO.IO</h1>
+          <h1 className="text-[20px] font-bold">APEX APPS</h1>
         </div>
         <div className="justify-center">
           <h1 className="text-[20px]">Social Links</h1>

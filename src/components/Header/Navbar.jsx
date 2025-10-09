@@ -1,5 +1,5 @@
-import React from "react";
-import { NavLink } from "react-router-dom"; 
+ import React from "react";
+import { Link, NavLink } from "react-router-dom";
 
 const Navbar = () => {
 
@@ -49,13 +49,13 @@ const Navbar = () => {
             <div className="navbar max-w-[1750px] mx-auto">
                 <div className="navbar-start">
                     <div className="dropdown">
-                        <div tabIndex={0} role="button" className="btn btn-ghost lg:hidden">
+                        <div tabIndex={0} role="button" className="btn btn-ghost lg:hidden text-[#632EE3]">
                             <svg
                                 xmlns="http://www.w3.org/2000/svg"
                                 className="h-5 w-5"
                                 fill="none"
                                 viewBox="0 0 24 24"
-                                stroke="currentColor"
+                                stroke="currentColor" 
                             >
                                 <path
                                     strokeLinecap="round"
@@ -72,10 +72,10 @@ const Navbar = () => {
                             {navLinks}
                         </ul>
                     </div>
-                    <div className="flex items-center gap-2">
+                    <Link to="/" className="flex items-center gap-2">
                         <img className="h-[40px]" src="/logo.png" alt="logo" />
-                        <a className="text-[20px] font-bold bg-gradient-to-r from-[#632EE3] to-[#9F62F2] bg-clip-text text-transparent">HERO.IO</a>
-                    </div>
+                        <span className="text-[25px] font-bold bg-gradient-to-r from-[#632EE3] to-[#9F62F2] bg-clip-text text-transparent">APEX APPS</span>
+                    </Link>
                 </div>
                 <div className="navbar-center hidden lg:flex">
                     <ul className="menu menu-horizontal px-1">
@@ -83,7 +83,7 @@ const Navbar = () => {
                     </ul>
                 </div>
                 <div className="navbar-end">
-                    <a className="btn text-white rounded-[4px] bg-gradient-to-r from-[#632EE3] to-[#9F62F2] p-4 border-0">
+                    <a className="btn text-white rounded-[4px] bg-gradient-to-r from-[#632EE3] to-[#9F62F2] p-4 border-0" href="https://github.com/Injamhossan" target="_blank">
                         <i className="fa-brands fa-github text-[20px]"></i>Contribute
                     </a>
                 </div>

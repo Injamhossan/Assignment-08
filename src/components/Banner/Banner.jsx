@@ -13,7 +13,7 @@ const Banner = () => {
         </h1>
 
         <p className="text-[#627382] text-[14px] md:text-[22px] max-w-[900px] mx-auto mt-4 ml-5 mr-5 md:ml-0 md:mr-0">
-          At HERO.IO, we craft innovative apps designed to make everyday life
+          At APEX APPS, we craft innovative apps designed to make everyday life
           simpler, smarter, and more exciting. Our goal is to turn your ideas
           into digital experiences that truly make an impact.
         </p>

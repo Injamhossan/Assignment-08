@@ -60,7 +60,7 @@ const TrendingApps = () => {
           >
             <Link to={`/apps/${app.id}`} className="block">
               <div className="p-6">
-                {/* App Icon */}
+
                 <div className="w-full h-48 bg-gray-100 rounded-lg mb-4 flex items-center justify-center">
                   <img
                     src={app.image}
@@ -69,15 +69,15 @@ const TrendingApps = () => {
                   />
                 </div>
 
-                {/* App Title */}
+
                 <h3 className="text-xl font-bold text-gray-900 mb-2 group-hover:text-blue-600 transition-colors">
                   {app.title}
                 </h3>
 
-                {/* Company Name */}
+
                 <p className="text-sm text-blue-600 mb-4">{app.companyName}</p>
 
-                {/* App Stats */}
+
                 <div className="flex items-center justify-between text-sm">
                   <div className="flex items-center space-x-2 text-gray-600">
                     <DownloadIcon className="h-4 w-4" />
@@ -101,13 +101,12 @@ const TrendingApps = () => {
         ))}
       </div>
 
-      {/* View All Button */}
       <div className="text-center mt-12">
         <Link
           to="/apps"
           className="inline-flex items-center bg-gradient-to-r from-[#632EE3] to-[#9F62F2] text-white px-8 py-3 rounded-lg font-medium hover:shadow-lg transition-all duration-300"
         >
-          View All Apps
+          Show All
           <svg
             xmlns="http://www.w3.org/2000/svg"
             className="h-5 w-5 ml-2"
