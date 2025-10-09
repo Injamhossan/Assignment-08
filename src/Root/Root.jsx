@@ -8,21 +8,19 @@ const Root = () => {
     const [isPageLoading, setIsPageLoading] = useState(false);
     const location = useLocation();
 
-    // Initial website loading
     useEffect(() => {
         const timer = setTimeout(() => {
             setIsLoading(false);
-        }, 2000); // 2 seconds initial loading
+        }, 2000);
 
         return () => clearTimeout(timer);
     }, []);
 
-    // Page navigation loading
     useEffect(() => {
         setIsPageLoading(true);
         const timer = setTimeout(() => {
             setIsPageLoading(false);
-        }, 1000); // 1 second for page transitions
+        }, 1000);
 
         return () => clearTimeout(timer);
     }, [location.pathname]);

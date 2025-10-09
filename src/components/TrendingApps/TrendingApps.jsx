@@ -56,7 +56,7 @@ const TrendingApps = () => {
         {trendingApps.map((app) => (
           <div
             key={app.id}
-            className="bg-white rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300 overflow-hidden group"
+            className="bg-white rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300 overflow-hidden group max-h-[435px] max-w-[]"
           >
             <Link to={`/apps/${app.id}`} className="block">
               <div className="p-6">

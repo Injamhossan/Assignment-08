@@ -74,7 +74,7 @@ const Navbar = () => {
                     </div>
                     <Link to="/" className="flex items-center gap-2">
                         <img className="h-[40px]" src="/logo.png" alt="logo" />
-                        <span className="text-[25px] font-bold bg-gradient-to-r from-[#632EE3] to-[#9F62F2] bg-clip-text text-transparent">APEX APPS</span>
+                        <span className="text-[18px] md:text-[25px] font-bold bg-gradient-to-r from-[#632EE3] to-[#9F62F2] bg-clip-text text-transparent">APEX APPS</span>
                     </Link>
                 </div>
                 <div className="navbar-center hidden lg:flex">

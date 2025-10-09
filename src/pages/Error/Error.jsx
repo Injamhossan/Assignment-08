@@ -1,11 +1,14 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import Navbar from '../../components/Header/Navbar';
+import Footer from '../../components/Footer/Footer';
 
 const Error = () => {
     return (
-        <div className="bg-gray-50 min-h-screen flex items-center justify-center">
-            <div className="text-center">
-                {/* 404 Icon */}
+        <div>
+            <Navbar />
+            <div className="bg-gray-50 min-h-screen flex items-center justify-center">
+                <div className="text-center"> 
                 <div className="mb-8">
                     <div className="w-32 h-32 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
                         <svg 
@@ -52,7 +55,9 @@ const Error = () => {
                 <div className="mt-12 text-sm text-gray-500">
                     <p>If you think this is an error, please contact support.</p>
                 </div>
+                </div>
             </div>
+            <Footer />
         </div>
     );
 };

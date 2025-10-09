@@ -1,16 +1,39 @@
-# React + Vite
+# 🚀 APEX APPS
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+### 🧩 Description
+At **APEX APPS**, we craft innovative and productive apps designed to make everyday life simpler, smarter, and more exciting.  
+Our goal is to transform your ideas into digital experiences that truly make a lasting impact.  
+This repository contains the source code for the **Hero-IO application showcase website**.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+### 🛠️ Technologies Used
+This project is built with a **modern web development stack** to ensure a fast, responsive, and scalable application.
 
-## React Compiler
+#### ⚙️ Core Technologies
+- **React** – A JavaScript library for building user interfaces.  
+- **React Router** – For declarative routing in the React application.  
+- **Vite** – A fast frontend build tool that provides a quicker and leaner development experience.  
+- **Tailwind CSS** – A utility-first CSS framework for rapid UI development.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+#### 📚 Libraries & Frameworks
+- **Font Awesome** – For scalable vector icons.  
+- **Lucide** – A simply beautiful and consistent icon set.  
+- **Google Fonts** – For custom web fonts.
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### ☁️ Deployment & Infrastructure
+- **Cloudflare** – Used as a Content Delivery Network (CDN) for performance and security.
+
+---
+
+### 📄 License
+This project is licensed under the **MIT License** – feel free to use, modify, and distribute with attribution.
+
+---
+
+### 💡 Author
+**APEX APPS** by [APEX APPS](https://assignment-08.pages.dev/)
+
+> _Crafting the future, one app at a time._
