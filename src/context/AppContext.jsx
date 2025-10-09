@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { AppContext } from './AppContext';
+import { AppContext } from './AppContext.js';
 
 export const AppProvider = ({ children }) => {
     const [installedApps, setInstalledApps] = useState([]);
