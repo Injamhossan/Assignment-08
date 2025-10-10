@@ -26,12 +26,29 @@ const ChevronDownIcon = () => (
     </svg>
 );
 
+const LoadingSpinner = () => (
+    <div className="flex items-center justify-center py-12">
+        <div className="flex flex-col items-center gap-4">
+            <div className="w-12 h-12 border-4 border-blue-200 border-t-blue-600 rounded-full animate-spin"></div>
+            <p className="text-gray-600 font-medium">Loading installed apps...</p>
+        </div>
+    </div>
+);
+
 const Installation = () => {
     const { installedApps, uninstallApp, isLoading } = useAppContext();
     const [sortBy, setSortBy] = useState('size');
+    const [isPageLoading, setIsPageLoading] = useState(true);
 
     useEffect(() => {
         document.title = 'APEX APPS - Installation';
+        
+        // Simulate data fetching
+        const timer = setTimeout(() => {
+            setIsPageLoading(false);
+        }, 1500);
+        
+        return () => clearTimeout(timer);
     }, []);
 
     const handleUninstall = async (app) => {
@@ -82,69 +99,76 @@ const Installation = () => {
                     </div>
                 </div>
 
-                <div className="space-y-4">
-                    {sortedApps.map((app) => (
-                        <div key={app.id} className="bg-white rounded-xl shadow-md p-6 flex items-center gap-6">
-                            <div className="w-16 h-16 bg-gray-200 rounded-lg flex items-center justify-center flex-shrink-0">
-                                <img 
-                                    src={app.image} 
-                                    alt={`${app.title} logo`}
-                                    className="w-12 h-12 rounded-lg object-cover"
-                                />
-                            </div>
-                            
-                            <div className="flex-1 min-w-0">
-                                <h3 className="text-lg font-bold text-gray-900 mb-2">{app.title}</h3>
-                                
-                                <div className="flex items-center gap-6 text-sm text-gray-600">
-                                    <div className="flex items-center gap-1">
-                                        <DownloadIcon className="h-4 w-4 text-green-500" />
-                                        <span className="font-medium">{formatNumber(app.downloads)}</span>
+                {/* Installation Content */}
+                {isPageLoading ? (
+                    <LoadingSpinner />
+                ) : (
+                    <>
+                        <div className="space-y-4">
+                            {sortedApps.map((app) => (
+                                <div key={app.id} className="bg-white rounded-xl shadow-md p-6 flex items-center gap-6">
+                                    <div className="w-16 h-16 bg-gray-200 rounded-lg flex items-center justify-center flex-shrink-0">
+                                        <img 
+                                            src={app.image} 
+                                            alt={`${app.title} logo`}
+                                            className="w-12 h-12 rounded-lg object-cover"
+                                        />
                                     </div>
-                                    <div className="flex items-center gap-1">
-                                        <StarIcon className="h-4 w-4 text-orange-400" />
-                                        <span className="font-medium">{app.ratingAvg}</span>
+                                    
+                                    <div className="flex-1 min-w-0">
+                                        <h3 className="text-lg font-bold text-gray-900 mb-2">{app.title}</h3>
+                                        
+                                        <div className="flex items-center gap-6 text-sm text-gray-600">
+                                            <div className="flex items-center gap-1">
+                                                <DownloadIcon className="h-4 w-4 text-green-500" />
+                                                <span className="font-medium">{formatNumber(app.downloads)}</span>
+                                            </div>
+                                            <div className="flex items-center gap-1">
+                                                <StarIcon className="h-4 w-4 text-orange-400" />
+                                                <span className="font-medium">{app.ratingAvg}</span>
+                                            </div>
+                                            <div className="text-gray-500">
+                                                <span className="font-medium">{app.size} MB</span>
+                                            </div>
+                                        </div>
                                     </div>
-                                    <div className="text-gray-500">
-                                        <span className="font-medium">{app.size} MB</span>
-                                    </div>
+                                    
+                                    <button
+                                        onClick={() => handleUninstall(app)}
+                                        disabled={isLoading(app.id)}
+                                        className="bg-red-500 text-white px-6 py-2 rounded-lg font-medium hover:bg-red-600 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
+                                    >
+                                        {isLoading(app.id) ? (
+                                            <>
+                                                <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+                                                Uninstalling...
+                                            </>
+                                        ) : (
+                                            'Uninstall'
+                                        )}
+                                    </button>
                                 </div>
-                            </div>
-                            
-                            <button
-                                onClick={() => handleUninstall(app)}
-                                disabled={isLoading(app.id)}
-                                className="bg-red-500 text-white px-6 py-2 rounded-lg font-medium hover:bg-red-600 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
-                            >
-                                {isLoading(app.id) ? (
-                                    <>
-                                        <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
-                                        Uninstalling...
-                                    </>
-                                ) : (
-                                    'Uninstall'
-                                )}
-                            </button>
+                            ))}
                         </div>
-                    ))}
-                </div>
 
-                {installedApps.length === 0 && (
-                    <div className="text-center py-12">
-                        <div className="w-24 h-24 bg-gray-200 rounded-full flex items-center justify-center mx-auto mb-4">
-                            <svg xmlns="http://www.w3.org/2000/svg" className="h-12 w-12 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
-                            </svg>
-                        </div>
-                        <h3 className="text-xl font-semibold text-gray-900 mb-2">No Apps Installed</h3>
-                        <p className="text-gray-600 mb-6">Install some apps from the Apps page to see them here.</p>
-                        <a 
-                            href="/apps" 
-                            className="bg-blue-500 text-white px-6 py-3 rounded-lg font-medium hover:bg-blue-600 transition-colors"
-                        >
-                            Browse Apps
-                        </a>
-                    </div>
+                        {installedApps.length === 0 && (
+                            <div className="text-center py-12">
+                                <div className="w-24 h-24 bg-gray-200 rounded-full flex items-center justify-center mx-auto mb-4">
+                                    <svg xmlns="http://www.w3.org/2000/svg" className="h-12 w-12 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+                                    </svg>
+                                </div>
+                                <h3 className="text-xl font-semibold text-gray-900 mb-2">No Apps Installed</h3>
+                                <p className="text-gray-600 mb-6">Install some apps from the Apps page to see them here.</p>
+                                <a 
+                                    href="/apps" 
+                                    className="bg-blue-500 text-white px-6 py-3 rounded-lg font-medium hover:bg-blue-600 transition-colors"
+                                >
+                                    Browse Apps
+                                </a>
+                            </div>
+                        )}
+                    </>
                 )}
             </div>
         </div>

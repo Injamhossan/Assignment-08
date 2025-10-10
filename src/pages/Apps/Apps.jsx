@@ -27,11 +27,28 @@ const SearchIcon = () => (
     </svg>
 );
 
+const LoadingSpinner = () => (
+    <div className="flex items-center justify-center py-12">
+        <div className="flex flex-col items-center gap-4">
+            <div className="w-12 h-12 border-4 border-blue-200 border-t-blue-600 rounded-full animate-spin"></div>
+            <p className="text-gray-600 font-medium">Loading apps...</p>
+        </div>
+    </div>
+);
+
 const Apps = () => {
     const [searchTerm, setSearchTerm] = useState('');
+    const [isLoading, setIsLoading] = useState(true);
     
     useEffect(() => {
         document.title = 'APEX APPS - Apps';
+        
+        // Simulate data fetching
+        const timer = setTimeout(() => {
+            setIsLoading(false);
+        }, 1500);
+        
+        return () => clearTimeout(timer);
     }, []);
     
     // Filter apps based on search term
@@ -66,66 +83,73 @@ const Apps = () => {
                     </div>
                 </div>
 
-                {/* Apps Grid */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-                    {filteredApps.map((app) => (
-                        <div 
-                            key={app.id} 
-                            className="bg-white rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300 overflow-hidden group"
-                        >
-                            <Link to={`/apps/${app.id}`} className="block">
-                                <div className="p-6">
-                                    {/* App Icon */}
-                                    <div className="w-full h-48 bg-gray-100 rounded-lg mb-4 flex items-center justify-center">
-                                        <img 
-                                            src={app.image} 
-                                            alt={`${app.title} logo`}
-                                            className="h-32 w-32 rounded-lg object-cover"
-                                        />
-                                    </div>
-                                    
-                                    {/* App Title */}
-                                    <h3 className="text-xl font-bold text-gray-900 mb-2 group-hover:text-blue-600 transition-colors">
-                                        {app.title}
-                                    </h3>
+                {/* Apps Content */}
+                {isLoading ? (
+                    <LoadingSpinner />
+                ) : (
+                    <>
+                        {/* Apps Grid */}
+                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                            {filteredApps.map((app) => (
+                                <div 
+                                    key={app.id} 
+                                    className="bg-white rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300 overflow-hidden group"
+                                >
+                                    <Link to={`/apps/${app.id}`} className="block">
+                                        <div className="p-6">
+                                            {/* App Icon */}
+                                            <div className="w-full h-48 bg-gray-100 rounded-lg mb-4 flex items-center justify-center">
+                                                <img 
+                                                    src={app.image} 
+                                                    alt={`${app.title} logo`}
+                                                    className="h-32 w-32 rounded-lg object-cover"
+                                                />
+                                            </div>
+                                            
+                                            {/* App Title */}
+                                            <h3 className="text-xl font-bold text-gray-900 mb-2 group-hover:text-blue-600 transition-colors">
+                                                {app.title}
+                                            </h3>
 
-                                    <p className="text-sm text-blue-600 mb-4">{app.companyName}</p>
-                                    
-                                    {/* App Stats */}
-                                    <div className="flex items-center justify-between text-sm">
-                                        <div className="flex items-center space-x-2 text-gray-600">
-                                            <DownloadIcon className="h-4 w-4" />
-                                            <span className="font-medium">{formatNumber(app.downloads)}</span>
+                                            <p className="text-sm text-blue-600 mb-4">{app.companyName}</p>
+                                            
+                                            {/* App Stats */}
+                                            <div className="flex items-center justify-between text-sm">
+                                                <div className="flex items-center space-x-2 text-gray-600">
+                                                    <DownloadIcon className="h-4 w-4" />
+                                                    <span className="font-medium">{formatNumber(app.downloads)}</span>
+                                                </div>
+                                                <div className="flex items-center space-x-2 text-orange-400">
+                                                    <StarIcon className="h-4 w-4" />
+                                                    <span className="font-medium">{app.ratingAvg || 'N/A'}</span>
+                                                </div>
+                                                <div className="text-gray-500">
+                                                  <span className="font-medium">{app.size} MB</span>
+                                                </div>
+                                            </div>
                                         </div>
-                                        <div className="flex items-center space-x-2 text-orange-400">
-                                            <StarIcon className="h-4 w-4" />
-                                            <span className="font-medium">{app.ratingAvg || 'N/A'}</span>
-                                        </div>
-                                        <div className="text-gray-500">
-                                          <span className="font-medium">{app.size} MB</span>
-                                        </div>
-                                    </div>
+                                    </Link>
                                 </div>
-                            </Link>
+                            ))}
                         </div>
-                    ))}
-                </div>
 
-                {/* No results message */}
-                {filteredApps.length === 0 && (
-                   <div className="text-center py-12">
-                   <div className="flex items-center justify-center mx-auto mb-4">
-                       <img src="/App-Error.png" alt="App Not Found" className="mb-4" />
-                   </div>
-                   <h1 className="text-4xl font-bold text-[#001931] mb-4">App Not Found</h1>
-                   <p className="text-gray-600 mb-6">No apps found matching your search.</p>
-                   <button 
-                       onClick={() => setSearchTerm('')}
-                       className="bg-blue-500 text-white px-6 py-3 rounded-lg font-medium hover:bg-blue-600 transition-colors"
-                   >
-                       Clear Search
-                   </button>
-               </div>
+                        {/* No results message */}
+                        {filteredApps.length === 0 && (
+                           <div className="text-center py-12">
+                           <div className="flex items-center justify-center mx-auto mb-4">
+                               <img src="/App-Error.png" alt="App Not Found" className="mb-4" />
+                           </div>
+                           <h1 className="text-4xl font-bold text-[#001931] mb-4">App Not Found</h1>
+                           <p className="text-gray-600 mb-6">No apps found matching your search.</p>
+                           <button 
+                               onClick={() => setSearchTerm('')}
+                               className="bg-blue-500 text-white px-6 py-3 rounded-lg font-medium hover:bg-blue-600 transition-colors"
+                           >
+                               Clear Search
+                           </button>
+                       </div>
+                        )}
+                    </>
                 )}
             </div>
         </div>
