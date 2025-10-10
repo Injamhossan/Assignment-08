@@ -1,5 +1,6 @@
 import React, { useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
+import { toast } from "react-toastify";
 import trendingAppsData from "../../../public/appData.json";
 import {
   BarChart,
@@ -76,11 +77,51 @@ const AppDetailsPage = () => {
   }, [app]);
 
   const handleInstall = async () => {
-    await installApp(app);
+    try {
+      await installApp(app);
+      toast.success(`${app.title} installed successfully!`, {
+        position: "top-right",
+        autoClose: 3000,
+        hideProgressBar: false,
+        closeOnClick: true,
+        pauseOnHover: true,
+        draggable: true,
+      });
+    } catch (error) {
+      console.error("Install error:", error);
+      toast.error("Failed to install app. Please try again.", {
+        position: "top-right",
+        autoClose: 3000,
+        hideProgressBar: false,
+        closeOnClick: true,
+        pauseOnHover: true,
+        draggable: true,
+      });
+    }
   };
 
   const handleUninstall = async () => {
-    await uninstallApp(app.id);
+    try {
+      await uninstallApp(app.id);
+      toast.success(`${app.title} Uninstalled successfully!`, {
+        position: "top-right",
+        autoClose: 3000,
+        hideProgressBar: false,
+        closeOnClick: true,
+        pauseOnHover: true,
+        draggable: true,
+      });
+    } catch (error) {
+      console.error("Uninstall error:", error);
+      toast.error("Failed to uninstall app. Please try again.", {
+        position: "top-right",
+        autoClose: 3000,
+        hideProgressBar: false,
+        closeOnClick: true,
+        pauseOnHover: true,
+        draggable: true,
+      });
+    }
   };
 
   if (!app) {
