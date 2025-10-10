@@ -24,7 +24,7 @@ const DownloadSection = () => {
             <div className='text-center'>
                 <p className='text-lg'>Active Apps</p>
                 <h1 className='text-4xl lg:text-[64px] font-bold'>132+</h1>
-                <p className='text-[16px] lg:text-[24px]'>31 more will Launch</p>
+                <p>31 more will Launch</p>
             </div>
 
         </div>
