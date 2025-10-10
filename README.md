@@ -1,9 +1,9 @@
 # 🚀 APEX APPS
-
+# Live Link: https://assignment-08.pages.dev/
 ### 🧩 Description
 At **APEX APPS**, we craft innovative and productive apps designed to make everyday life simpler, smarter, and more exciting.  
 Our goal is to transform your ideas into digital experiences that truly make a lasting impact.  
-This repository contains the source code for the **Hero-IO application showcase website**.
+This repository contains the source code for the **APEX APPS Application Showcase Website**.
 
 ---
 
